@@ -21,6 +21,25 @@
 * Generic code is here https://github.com/xmidt-org/webcfg
 * Platform specific code for various platforms is grouped in a single repo https://github.com/xmidt-org/cpeabs
 
+## Sequence flow diagram
 
+<img width="1175" alt="Screenshot 2023-04-16 at 10 22 34 PM" src="https://user-images.githubusercontent.com/6973022/232328235-f6da0aca-8216-418a-bc64-2062d8cfcf24.png">
 
+## Metadata Support
+
+* For handling use case where cloud may have added support to groups/blobs which CPE doesn’t support, a metadata header with a bitmask indicating supported features in CPE will be sent to cloud
+* During forced sync/bootup sync, CPE will add a header X-System-Supported-Docs: to the request. This header will contain a bitmask string which indicates what feature is supported in CPE FW.
+* Within RDK, each feature will be supported by different components. Hence the subdocs are arranged into groups to form a series of bit masked values separated by commas. Placeholder of each group in the header could be predefined and can be identified by the two MS nibbles. So, cloud may parse the bitstreams as per the group ID shared by RDK. Within each group’s bitmap, cloud can check the bits turned ON to identify supported feature.
+* To identify schema version supported by each group, a new metadata header will be added as X-System-Schema-Version with comma separated version numbers along with a bit mask subdoc id. That will ensure cloud knows the schema version of subdoc supported by CPE in each FW release.
+* Both version and supported docs information is populated during build time. So, it won’t change during runtime in CPE.
+
+**HTTP header sent to cloud**
+
+X-System-Supported-Docs =16777247,33554435,50331649,67108865,83886081,100663297,117440513,134217729
+X-System-Schema-Version =16777217-2.0,16777220-1.3,16777224-2.1,33554433-1.1,67108865-2.0,117440513-3.0
+
+**Webconfig.properties**
+
+WEBCONFIG_SUBDOC_MAP_1=portforwarding:1:true,wan:2:true,lan:3:true,macbinding:4:true,hotspot:5:true,bridge:6:false
+WEBCONFIG_SUBDOC_MAP_2=privatessid:1:true,homessid:2:true,radio:3:false
 

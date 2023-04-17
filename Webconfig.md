@@ -41,6 +41,12 @@ saved on device. Cloud Server will compare the version shared by device with wha
 * Get the new sub doc in GET response from cloud and apply it
 * The RDKB component will apply and send the status back to the cloud
 
+### Supplementary Sync
+
+* This sync was developed to support subdocs that require the CPE to sync with the cloud periodically like once in a day.
+* During maintenance window, CPE will do a sync request at random time generated within CPE.
+* This Maintenance sync is done to update some device configuration like telemetry, RFC etc from cloud for that day.
+* These subdoc versions are not saved in the CPE database.
 
 ## Sequence flow diagram
 

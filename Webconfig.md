@@ -32,6 +32,16 @@ saved on device. Cloud Server will compare the version shared by device with wha
 * The webconfig will parse the multipart response and send it to the RDKB component.
 * The RDKB component will apply and send the status back to the cloud.
 
+### Cloud Force Sync
+
+* For cases when cloud gets device configuration at a later point in time then webconfig server will do POKE
+* Using WEBPA, poke or force sync SET request will be sent to the device
+* Webconfig client in return will request cloud with root and sub doc versions same as during boot
+* Device.X_RDK_WebConfig.ForceSync = “root”
+* Get the new sub doc in GET response from cloud and apply it
+* The RDKB component will apply and send the status back to the cloud
+
+
 ## Sequence flow diagram
 
 <img width="1175" alt="Screenshot 2023-04-16 at 10 22 34 PM" src="https://user-images.githubusercontent.com/6973022/232328235-f6da0aca-8216-418a-bc64-2062d8cfcf24.png">

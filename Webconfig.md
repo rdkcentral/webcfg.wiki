@@ -6,11 +6,13 @@
 
 * Async Device Pull mechanism to get config instead of runtime device online apply as in webpa
 * Configurations stored in cloud; device pulls this whenever it comes online.
-* Multipart Doc request & response with root version
+* Multipart Doc HTTPS GET request & response with root version
+* webconfig HTTP request header will contain the comma separated list of the root and sub doc versions previously applied and
+saved on device. Cloud Server will compare the version shared by device with what it has and returns only the multipart sub doc for the version mismatch cases
+* Multipart response will have ROOT doc version in HTTP header Etag
 * Multipart is HTTP response containing multiple content types or sections separated by boundary
 * Webconfig GET response data format is msgpack for faster processing and compressed data
-* BLOB (Binary large object) is a structure containing related multiple key value pairs put together based on a use case. This helps to
-* push huge configurations and multi-component config
+* BLOB (Binary large object) is a structure containing related multiple key value pairs put together based on a use case. This helps to push huge configurations and multi-component config
 * Webconfig is transparent and will send SET command to apply each config value AS IS to owning components over BUS
 * Webconfig is deployed as a separate process on RDKB devices
 * Webconfig uses generic bus RBUS
@@ -20,6 +22,15 @@
 * Webconfig code is in github opensource and is designed in a generic way to be deployed easily on RDKB, RDKV or PODs
 * Generic code is here https://github.com/xmidt-org/webcfg
 * Platform specific code for various platforms is grouped in a single repo https://github.com/xmidt-org/cpeabs
+
+## Types of Sync
+
+### Bootup Sync
+
+* Every time when the device boots up, the webconfig will send a Multipart HTTP GET request to the cloud with root and sub doc versions.
+* The cloud will compare these version with the version, which is currently present in the cloud, and will send only the mismatched subdocs as a multipart response (msgpack encoded BLOB structure) to CPE.
+* The webconfig will parse the multipart response and send it to the RDKB component.
+* The RDKB component will apply and send the status back to the cloud.
 
 ## Sequence flow diagram
 
